@@ -1,0 +1,25 @@
+# Vivado projects and build output
+*.xpr
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/
+.Xil/
+xsim.dir/
+*.jou
+*.log
+*.pb
+*.wdb
+*.dcp
+*.bit
+*.str
+
+# Other simulators
+*.vcd
+*.vvp
+obj_dir/
+
+__pycache__/
