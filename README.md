@@ -1,59 +1,81 @@
-# P-192 elliptic curve accelerator
+# ECC on NIST P-192 in Verilog: from internship design to AI-assisted hardware
 
-Verilog hardware that multiplies a point on the NIST P-192 curve by a 192-bit number: `(rx, ry) = k * (px, py)`. This is the core operation of ECDH and ECDSA.
+This repository holds two hardware designs for elliptic curve scalar
+multiplication, Q = k · P on the NIST P-192 curve, the core operation of
+ECDH and ECDSA. Together they show how my approach to the same problem has
+changed, and where I am heading next.
 
-> **Status:** all test vectors pass in the included Python checker, which runs these Verilog files. The design has **not yet been run in Vivado or another standard simulator, synthesized, or tested on an FPGA**, so there are no area or clock speed figures.
+— Amith Issac
 
-This is a learning project. P-192 offers only about 96 bits of security and is no longer recommended for new systems.
+## The journey
 
-## Design
+### Version 1: hand-written, C2S internship (2025) → [`v1-c2s-internship/`](v1-c2s-internship)
 
-| File | What it does |
-|---|---|
-| [`rtl/fp_addsub.v`](rtl/fp_addsub.v) | Modular add and subtract, combinational |
-| [`rtl/fp_mul.v`](rtl/fp_mul.v) | Modular multiply in 16 cycles: nine 64x64 products, then the NIST fast reduction |
-| [`rtl/ecc_scalar_mult.v`](rtl/ecc_scalar_mult.v) | Top level: register file, microcode and control |
+My first design, written by hand during the Chips to Startup (C2S) internship
+at DOE CUSAT in May and June 2025. It uses affine coordinates with separate
+point addition and point doubling units and a double-and-add control FSM.
+At the end of the internship the datapath partly worked, but the full
+192-bit run never finished and synthesis failed.
 
-- **No Montgomery form.** The P-192 prime is `2^192 - 2^64 - 1`, so a product can be reduced with a few additions.
-- **One formula for everything.** Doubling and adding both use the complete addition formula of Renes, Costello and Batina. It has no special cases, so `k = 0`, `k` at or above the group order and the point at infinity all work.
-- **Same steps for every `k`.** Each bit does a doubling and an addition, and the sum is kept or dropped. One multiplication takes 125,924 cycles (about 1.26 ms if it ran at 100 MHz). Power and electromagnetic leakage have not been studied.
-- **One inversion**, at the end, using Fermat's little theorem on the same multiplier.
+I later went back and fixed it, keeping the original architecture and module
+names. The folder has the fixed design, a list of every change from the
+original, and the untouched original code.
 
-### Interface
+### Version 2: AI-assisted redesign (in progress) → [`v2-ai-assisted/`](v2-ai-assisted)
 
-Pulse `start` for one clock while `busy` is low. `valid` pulses when `rx`, `ry` and `infinity` are ready. Reset (`rst_n`) is synchronous and active low.
+A redesign of the same accelerator, written with an AI coding assistant at my
+request. It uses the P-192 fast reduction instead of a general modular
+multiplier, one complete formula for both adding and doubling, and the same
+steps for every k. It works and passes its tests, and I am still reviewing
+and developing it.
 
-The input point must be on the curve with coordinates below the prime. **The hardware does not check this**; a real system must, because invalid points can leak the key.
+### Next: AI for Verilog development (coming soon)
 
-## Checking it
+Building version 2 with an AI assistant, and then checking its output, is
+what led to my next project: AI tools for Verilog development. More on that
+soon.
 
-With Python 3.9 or newer and nothing else installed:
+## Test status
+
+| | Version 1 | Version 2 |
+|---|---|---|
+| Tests | 20 values of k plus k = 0, all pass; 50 modular multiply and inverse tests pass | 1,000 field operations and 20 point multiplications, all pass |
+| Simulator | Icarus Verilog 12 | Icarus Verilog 12 and its own Python checker |
+| Clock cycles for one k · P | about 310,000 to 370,000 for a full-size k (depends on k) | 125,923 for every k |
+| Synthesis | Yosys generic synthesis runs with no errors | Not synthesized yet |
+| Vivado / FPGA | Not run | Not run |
+
+Expected results come from Python reference code, checked against the
+`cryptography` library (version 1) or separate textbook arithmetic and
+published P-192 examples (version 2). There are no area or clock speed
+figures for either design yet.
+
+## Running the tests
+
+Version 1 (needs Icarus Verilog):
 
 ```bash
-python scripts/p192_model.py   # checks the maths and regenerates the vectors
-python scripts/check_rtl.py    # runs rtl/ against the vectors, about a minute
+cd v1-c2s-internship
+./run_sim.sh
 ```
 
-The vectors are 1,000 field operations and 20 point multiplications, including `k = 0`, values around the group order and published P-192 examples. The expected results come from separate textbook arithmetic.
-
-`check_rtl.py` is a small simulator for the Verilog subset used here. It has no unknown (`X`) values or timing, so it does not replace a real simulator.
-
-The testbenches in `tb/` are for a standard simulator and have not been run yet. With Icarus Verilog:
+Version 2 (Python 3.9 or newer, or Icarus Verilog):
 
 ```bash
+cd v2-ai-assisted
+python scripts/p192_model.py
+python scripts/check_rtl.py
 cd tb
-iverilog -g2005 -o mul.vvp tb_fp_mul.v ../rtl/*.v && vvp mul.vvp
 iverilog -g2005 -o ecc.vvp tb_ecc_scalar_mult.v ../rtl/*.v && vvp ecc.vvp
 ```
 
-In Vivado, add `rtl/` as design sources and `tb/` (including the `.hex` files) as simulation sources.
+Each folder's README explains its design in more detail.
 
-## Background
+## Note
 
-This is a rewrite of a 2025 student project. The early version had separate point addition and Montgomery modules and was never finished. None of its code is used here.
+P-192 offers only about 96 bits of security and is no longer recommended for
+new systems. These are learning projects, not production cryptography.
 
-## References
+## Licence
 
-- J. Renes, C. Costello, L. Batina. [Complete addition formulas for prime order elliptic curves](https://eprint.iacr.org/2015/1060), 2015. Algorithm 4.
-- NIST FIPS 186-4, Digital Signature Standard: curve parameters and fast reduction.
-- NSA, Mathematical routines for the NIST prime elliptic curves: example values.
+MIT, see [LICENSE](LICENSE).

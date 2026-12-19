@@ -1,0 +1,8 @@
+# Generic Yosys synthesis check (not an FPGA or ASIC flow)
+read_verilog ../rtl/ecc_params.v ../rtl/mod_add.v ../rtl/mod_sub.v ../rtl/mod_multi.v ../rtl/mod_inv.v ../rtl/point_add.v ../rtl/point_double.v ../rtl/ecc_fsm.v ../rtl/top_module.v
+hierarchy -check -top top_module
+proc
+flatten
+check -assert
+synth -top top_module
+stat

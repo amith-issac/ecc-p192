@@ -1,0 +1,1705 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `synth.ys' --
+
+1. Executing Verilog-2005 frontend: ../rtl/ecc_params.v
+Parsing Verilog input from `../rtl/ecc_params.v' to AST representation.
+Generating RTLIL representation for module `\ecc_params'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: ../rtl/mod_add.v
+Parsing Verilog input from `../rtl/mod_add.v' to AST representation.
+Generating RTLIL representation for module `\mod_add'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: ../rtl/mod_sub.v
+Parsing Verilog input from `../rtl/mod_sub.v' to AST representation.
+Generating RTLIL representation for module `\mod_sub'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: ../rtl/mod_multi.v
+Parsing Verilog input from `../rtl/mod_multi.v' to AST representation.
+Generating RTLIL representation for module `\mod_multi'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: ../rtl/mod_inv.v
+Parsing Verilog input from `../rtl/mod_inv.v' to AST representation.
+Generating RTLIL representation for module `\mod_inv'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: ../rtl/point_add.v
+Parsing Verilog input from `../rtl/point_add.v' to AST representation.
+Generating RTLIL representation for module `\point_add'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: ../rtl/point_double.v
+Parsing Verilog input from `../rtl/point_double.v' to AST representation.
+Generating RTLIL representation for module `\point_double'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: ../rtl/ecc_fsm.v
+Parsing Verilog input from `../rtl/ecc_fsm.v' to AST representation.
+Generating RTLIL representation for module `\ecc_fsm'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: ../rtl/top_module.v
+Parsing Verilog input from `../rtl/top_module.v' to AST representation.
+Generating RTLIL representation for module `\top_module'.
+Successfully finished Verilog frontend.
+
+10. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1. Analyzing design hierarchy..
+Top module:  \top_module
+Used module:     \point_double
+Used module:         \mod_sub
+Used module:         \mod_multi
+Used module:             \mod_add
+Used module:         \mod_inv
+Used module:     \point_add
+Used module:     \ecc_fsm
+Used module:     \ecc_params
+
+10.2. Analyzing design hierarchy..
+Top module:  \top_module
+Used module:     \point_double
+Used module:         \mod_sub
+Used module:         \mod_multi
+Used module:             \mod_add
+Used module:         \mod_inv
+Used module:     \point_add
+Used module:     \ecc_fsm
+Used module:     \ecc_params
+Removed 0 unused modules.
+
+11. Executing PROC pass (convert processes to netlists).
+
+11.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+11.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 4 switch rules as full_case in process $proc$../rtl/top_module.v:92$48 in module top_module.
+Marked 10 switch rules as full_case in process $proc$../rtl/ecc_fsm.v:72$43 in module ecc_fsm.
+Marked 2 switch rules as full_case in process $proc$../rtl/ecc_fsm.v:62$40 in module ecc_fsm.
+Marked 1 switch rules as full_case in process $proc$../rtl/ecc_fsm.v:54$39 in module ecc_fsm.
+Marked 2 switch rules as full_case in process $proc$../rtl/point_double.v:65$38 in module point_double.
+Marked 2 switch rules as full_case in process $proc$../rtl/point_add.v:61$37 in module point_add.
+Marked 8 switch rules as full_case in process $proc$../rtl/mod_inv.v:44$26 in module mod_inv.
+Marked 3 switch rules as full_case in process $proc$../rtl/mod_multi.v:45$16 in module mod_multi.
+Removed a total of 0 dead cases.
+
+11.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 9 redundant assignments.
+Promoted 7 assignments to connections.
+
+11.4. Executing PROC_INIT pass (extract init attributes).
+
+11.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset in `\top_module.$proc$../rtl/top_module.v:92$48'.
+Found async reset \reset in `\ecc_fsm.$proc$../rtl/ecc_fsm.v:62$40'.
+Found async reset \reset in `\ecc_fsm.$proc$../rtl/ecc_fsm.v:54$39'.
+Found async reset \reset in `\point_double.$proc$../rtl/point_double.v:65$38'.
+Found async reset \reset in `\point_add.$proc$../rtl/point_add.v:61$37'.
+Found async reset \reset in `\mod_inv.$proc$../rtl/mod_inv.v:44$26'.
+Found async reset \reset in `\mod_multi.$proc$../rtl/mod_multi.v:45$16'.
+
+11.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~41 debug messages>
+
+11.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\top_module.$proc$../rtl/top_module.v:92$48'.
+     1/5: $0\k_reg[191:0]
+     2/5: $0\Py[191:0]
+     3/5: $0\Px[191:0]
+     4/5: $0\Py_out[191:0]
+     5/5: $0\Px_out[191:0]
+Creating decoders for process `\ecc_fsm.$proc$../rtl/ecc_fsm.v:72$43'.
+     1/20: $10\next_state[3:0]
+     2/20: $9\next_state[3:0]
+     3/20: $5\dec_index[0:0]
+     4/20: $8\next_state[3:0]
+     5/20: $7\next_state[3:0]
+     6/20: $6\next_state[3:0]
+     7/20: $5\next_state[3:0]
+     8/20: $4\dec_index[0:0]
+     9/20: $3\dec_index[0:0]
+    10/20: $4\next_state[3:0]
+    11/20: $3\next_state[3:0]
+    12/20: $2\dec_index[0:0]
+    13/20: $2\next_state[3:0]
+    14/20: $1\next_state[3:0]
+    15/20: $1\dec_index[0:0]
+    16/20: $1\start_double[0:0]
+    17/20: $1\start_add[0:0]
+    18/20: $1\load_point[0:0]
+    19/20: $1\load_k[0:0]
+    20/20: $1\done[0:0]
+Creating decoders for process `\ecc_fsm.$proc$../rtl/ecc_fsm.v:62$40'.
+     1/1: $0\bit_index[7:0]
+Creating decoders for process `\ecc_fsm.$proc$../rtl/ecc_fsm.v:54$39'.
+     1/1: $0\current_state[3:0]
+Creating decoders for process `\point_double.$proc$../rtl/point_double.v:65$38'.
+     1/13: $0\done[0:0]
+     2/13: $0\inv_start[0:0]
+     3/13: $0\mul_start[0:0]
+     4/13: $0\numerator_reg[191:0]
+     5/13: $0\mul_b[191:0]
+     6/13: $0\mul_a[191:0]
+     7/13: $0\X3[191:0]
+     8/13: $0\lambda[191:0]
+     9/13: $0\Y1[191:0]
+    10/13: $0\X1[191:0]
+    11/13: $0\state[2:0]
+    12/13: $0\y3[191:0]
+    13/13: $0\x3[191:0]
+Creating decoders for process `\point_add.$proc$../rtl/point_add.v:61$37'.
+     1/14: $0\done[0:0]
+     2/14: $0\inv_start[0:0]
+     3/14: $0\mul_start[0:0]
+     4/14: $0\mul_b[191:0]
+     5/14: $0\mul_a[191:0]
+     6/14: $0\X3[191:0]
+     7/14: $0\lambda[191:0]
+     8/14: $0\Y2[191:0]
+     9/14: $0\X2[191:0]
+    10/14: $0\Y1[191:0]
+    11/14: $0\X1[191:0]
+    12/14: $0\state[2:0]
+    13/14: $0\y3[191:0]
+    14/14: $0\x3[191:0]
+Creating decoders for process `\mod_inv.$proc$../rtl/mod_inv.v:44$26'.
+     1/7: $0\done[0:0]
+     2/7: $0\x2[191:0]
+     3/7: $0\x1[191:0]
+     4/7: $0\v[191:0]
+     5/7: $0\u[191:0]
+     6/7: $0\inv[191:0]
+     7/7: $0\busy[0:0]
+Creating decoders for process `\mod_multi.$proc$../rtl/mod_multi.v:45$16'.
+     1/7: $0\done[0:0]
+     2/7: $0\busy[0:0]
+     3/7: $0\count[7:0]
+     4/7: $0\b_reg[191:0]
+     5/7: $0\a_reg[191:0]
+     6/7: $0\r[191:0]
+     7/7: $0\result[191:0]
+
+11.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\ecc_fsm.\done' from process `\ecc_fsm.$proc$../rtl/ecc_fsm.v:72$43'.
+No latch inferred for signal `\ecc_fsm.\load_k' from process `\ecc_fsm.$proc$../rtl/ecc_fsm.v:72$43'.
+No latch inferred for signal `\ecc_fsm.\load_point' from process `\ecc_fsm.$proc$../rtl/ecc_fsm.v:72$43'.
+No latch inferred for signal `\ecc_fsm.\start_add' from process `\ecc_fsm.$proc$../rtl/ecc_fsm.v:72$43'.
+No latch inferred for signal `\ecc_fsm.\start_double' from process `\ecc_fsm.$proc$../rtl/ecc_fsm.v:72$43'.
+No latch inferred for signal `\ecc_fsm.\next_state' from process `\ecc_fsm.$proc$../rtl/ecc_fsm.v:72$43'.
+No latch inferred for signal `\ecc_fsm.\dec_index' from process `\ecc_fsm.$proc$../rtl/ecc_fsm.v:72$43'.
+
+11.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\top_module.\Px_out' using process `\top_module.$proc$../rtl/top_module.v:92$48'.
+  created $adff cell `$procdff$745' with positive edge clock and positive level reset.
+Creating register for signal `\top_module.\Py_out' using process `\top_module.$proc$../rtl/top_module.v:92$48'.
+  created $adff cell `$procdff$746' with positive edge clock and positive level reset.
+Creating register for signal `\top_module.\Px' using process `\top_module.$proc$../rtl/top_module.v:92$48'.
+  created $adff cell `$procdff$747' with positive edge clock and positive level reset.
+Creating register for signal `\top_module.\Py' using process `\top_module.$proc$../rtl/top_module.v:92$48'.
+  created $adff cell `$procdff$748' with positive edge clock and positive level reset.
+Creating register for signal `\top_module.\k_reg' using process `\top_module.$proc$../rtl/top_module.v:92$48'.
+  created $adff cell `$procdff$749' with positive edge clock and positive level reset.
+Creating register for signal `\ecc_fsm.\bit_index' using process `\ecc_fsm.$proc$../rtl/ecc_fsm.v:62$40'.
+  created $adff cell `$procdff$750' with positive edge clock and positive level reset.
+Creating register for signal `\ecc_fsm.\current_state' using process `\ecc_fsm.$proc$../rtl/ecc_fsm.v:54$39'.
+  created $adff cell `$procdff$751' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\done' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$752' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\x3' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$753' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\y3' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$754' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\state' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$755' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\X1' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$756' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\Y1' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$757' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\lambda' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$758' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\X3' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$759' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\mul_start' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$760' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\inv_start' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$761' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\mul_a' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$762' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\mul_b' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$763' with positive edge clock and positive level reset.
+Creating register for signal `\point_double.\numerator_reg' using process `\point_double.$proc$../rtl/point_double.v:65$38'.
+  created $adff cell `$procdff$764' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\done' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$765' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\x3' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$766' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\y3' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$767' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\state' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$768' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\X1' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$769' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\Y1' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$770' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\X2' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$771' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\Y2' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$772' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\lambda' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$773' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\X3' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$774' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\mul_start' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$775' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\inv_start' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$776' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\mul_a' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$777' with positive edge clock and positive level reset.
+Creating register for signal `\point_add.\mul_b' using process `\point_add.$proc$../rtl/point_add.v:61$37'.
+  created $adff cell `$procdff$778' with positive edge clock and positive level reset.
+Creating register for signal `\mod_inv.\done' using process `\mod_inv.$proc$../rtl/mod_inv.v:44$26'.
+  created $adff cell `$procdff$779' with positive edge clock and positive level reset.
+Creating register for signal `\mod_inv.\busy' using process `\mod_inv.$proc$../rtl/mod_inv.v:44$26'.
+  created $adff cell `$procdff$780' with positive edge clock and positive level reset.
+Creating register for signal `\mod_inv.\inv' using process `\mod_inv.$proc$../rtl/mod_inv.v:44$26'.
+  created $adff cell `$procdff$781' with positive edge clock and positive level reset.
+Creating register for signal `\mod_inv.\u' using process `\mod_inv.$proc$../rtl/mod_inv.v:44$26'.
+  created $adff cell `$procdff$782' with positive edge clock and positive level reset.
+Creating register for signal `\mod_inv.\v' using process `\mod_inv.$proc$../rtl/mod_inv.v:44$26'.
+  created $adff cell `$procdff$783' with positive edge clock and positive level reset.
+Creating register for signal `\mod_inv.\x1' using process `\mod_inv.$proc$../rtl/mod_inv.v:44$26'.
+  created $adff cell `$procdff$784' with positive edge clock and positive level reset.
+Creating register for signal `\mod_inv.\x2' using process `\mod_inv.$proc$../rtl/mod_inv.v:44$26'.
+  created $adff cell `$procdff$785' with positive edge clock and positive level reset.
+Creating register for signal `\mod_multi.\result' using process `\mod_multi.$proc$../rtl/mod_multi.v:45$16'.
+  created $adff cell `$procdff$786' with positive edge clock and positive level reset.
+Creating register for signal `\mod_multi.\done' using process `\mod_multi.$proc$../rtl/mod_multi.v:45$16'.
+  created $adff cell `$procdff$787' with positive edge clock and positive level reset.
+Creating register for signal `\mod_multi.\r' using process `\mod_multi.$proc$../rtl/mod_multi.v:45$16'.
+  created $adff cell `$procdff$788' with positive edge clock and positive level reset.
+Creating register for signal `\mod_multi.\a_reg' using process `\mod_multi.$proc$../rtl/mod_multi.v:45$16'.
+  created $adff cell `$procdff$789' with positive edge clock and positive level reset.
+Creating register for signal `\mod_multi.\b_reg' using process `\mod_multi.$proc$../rtl/mod_multi.v:45$16'.
+  created $adff cell `$procdff$790' with positive edge clock and positive level reset.
+Creating register for signal `\mod_multi.\count' using process `\mod_multi.$proc$../rtl/mod_multi.v:45$16'.
+  created $adff cell `$procdff$791' with positive edge clock and positive level reset.
+Creating register for signal `\mod_multi.\busy' using process `\mod_multi.$proc$../rtl/mod_multi.v:45$16'.
+  created $adff cell `$procdff$792' with positive edge clock and positive level reset.
+
+11.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+11.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\top_module.$proc$../rtl/top_module.v:92$48'.
+Removing empty process `top_module.$proc$../rtl/top_module.v:92$48'.
+Found and cleaned up 10 empty switches in `\ecc_fsm.$proc$../rtl/ecc_fsm.v:72$43'.
+Removing empty process `ecc_fsm.$proc$../rtl/ecc_fsm.v:72$43'.
+Found and cleaned up 2 empty switches in `\ecc_fsm.$proc$../rtl/ecc_fsm.v:62$40'.
+Removing empty process `ecc_fsm.$proc$../rtl/ecc_fsm.v:62$40'.
+Removing empty process `ecc_fsm.$proc$../rtl/ecc_fsm.v:54$39'.
+Found and cleaned up 7 empty switches in `\point_double.$proc$../rtl/point_double.v:65$38'.
+Removing empty process `point_double.$proc$../rtl/point_double.v:65$38'.
+Found and cleaned up 6 empty switches in `\point_add.$proc$../rtl/point_add.v:61$37'.
+Removing empty process `point_add.$proc$../rtl/point_add.v:61$37'.
+Found and cleaned up 8 empty switches in `\mod_inv.$proc$../rtl/mod_inv.v:44$26'.
+Removing empty process `mod_inv.$proc$../rtl/mod_inv.v:44$26'.
+Found and cleaned up 3 empty switches in `\mod_multi.$proc$../rtl/mod_multi.v:45$16'.
+Removing empty process `mod_multi.$proc$../rtl/mod_multi.v:45$16'.
+Cleaned up 41 empty switches.
+
+11.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+<suppressed ~2 debug messages>
+Optimizing module ecc_fsm.
+<suppressed ~4 debug messages>
+Optimizing module point_double.
+<suppressed ~6 debug messages>
+Optimizing module point_add.
+<suppressed ~6 debug messages>
+Optimizing module mod_inv.
+<suppressed ~15 debug messages>
+Optimizing module mod_multi.
+<suppressed ~2 debug messages>
+Optimizing module mod_sub.
+<suppressed ~1 debug messages>
+Optimizing module mod_add.
+Optimizing module ecc_params.
+
+12. Executing FLATTEN pass (flatten design).
+Deleting now unused module ecc_fsm.
+Deleting now unused module point_double.
+Deleting now unused module point_add.
+Deleting now unused module mod_inv.
+Deleting now unused module mod_multi.
+Deleting now unused module mod_sub.
+Deleting now unused module mod_add.
+Deleting now unused module ecc_params.
+<suppressed ~25 debug messages>
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module top_module...
+Found and reported 0 problems.
+
+14. Executing SYNTH pass.
+
+14.1. Executing HIERARCHY pass (managing design hierarchy).
+
+14.1.1. Analyzing design hierarchy..
+Top module:  \top_module
+
+14.1.2. Analyzing design hierarchy..
+Top module:  \top_module
+Removed 0 unused modules.
+
+14.2. Executing PROC pass (convert processes to netlists).
+
+14.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+14.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+14.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+14.2.4. Executing PROC_INIT pass (extract init attributes).
+
+14.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+14.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+14.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+14.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+14.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+14.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+14.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+14.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+Removed 4 unused cells and 395 unused wires.
+<suppressed ~27 debug messages>
+
+14.5. Executing CHECK pass (checking for obvious problems).
+Checking module top_module...
+Found and reported 0 problems.
+
+14.6. Executing OPT pass (performing simple optimizations).
+
+14.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+<suppressed ~186 debug messages>
+Removed a total of 62 cells.
+
+14.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top_module..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $flatten\POINT_ADD.\u3.$procmux$627: \POINT_ADD.u3.v -> { \POINT_ADD.u3.v [191:1] 1'1 }
+      Replacing known input bits on port A of cell $flatten\POINT_ADD.\u3.$procmux$653: \POINT_ADD.u3.u -> { \POINT_ADD.u3.u [191:1] 1'1 }
+      Replacing known input bits on port A of cell $flatten\POINT_ADD.\u3.$procmux$650: \POINT_ADD.u3.u -> { \POINT_ADD.u3.u [191:1] 1'1 }
+      Replacing known input bits on port A of cell $flatten\POINT_ADD.\u3.$procmux$692: \POINT_ADD.u3.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\POINT_ADD.\u3.$procmux$687: \POINT_ADD.u3.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\POINT_ADD.\u4.$procmux$711: \POINT_ADD.u4.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\POINT_ADD.\u4.$procmux$709: \POINT_ADD.u4.busy -> 1'1
+      Replacing known input bits on port B of cell $flatten\POINT_DOUBLE.\inv1.$procmux$627: \POINT_DOUBLE.inv1.v -> { \POINT_DOUBLE.inv1.v [191:1] 1'1 }
+      Replacing known input bits on port A of cell $flatten\POINT_DOUBLE.\inv1.$procmux$653: \POINT_DOUBLE.inv1.u -> { \POINT_DOUBLE.inv1.u [191:1] 1'1 }
+      Replacing known input bits on port A of cell $flatten\POINT_DOUBLE.\inv1.$procmux$650: \POINT_DOUBLE.inv1.u -> { \POINT_DOUBLE.inv1.u [191:1] 1'1 }
+      Replacing known input bits on port A of cell $flatten\POINT_DOUBLE.\inv1.$procmux$692: \POINT_DOUBLE.inv1.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\POINT_DOUBLE.\inv1.$procmux$687: \POINT_DOUBLE.inv1.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\POINT_DOUBLE.\mul1.$procmux$711: \POINT_DOUBLE.mul1.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\POINT_DOUBLE.\mul1.$procmux$709: \POINT_DOUBLE.mul1.busy -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$122.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$133.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$135.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$145.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$158.
+    dead port 1/2 on $mux $flatten\FSM.$procmux$161.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$163.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$176.
+    dead port 1/2 on $mux $flatten\FSM.$procmux$179.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$181.
+    dead port 1/2 on $mux $flatten\FSM.$procmux$194.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$196.
+    dead port 1/2 on $mux $flatten\FSM.$procmux$209.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$211.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$223.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$235.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$100.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$249.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$107.
+    dead port 2/2 on $mux $flatten\FSM.$procmux$114.
+Removed 20 multiplexer ports.
+<suppressed ~80 debug messages>
+
+14.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top_module.
+Performed a total of 0 changes.
+
+14.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+14.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+Removed 0 unused cells and 92 unused wires.
+<suppressed ~1 debug messages>
+
+14.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top_module..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+14.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top_module.
+    New ctrl vector for $pmux cell $flatten\FSM.$procmux$252: { $flatten\FSM.$eq$../rtl/ecc_fsm.v:65$41_Y $flatten\FSM.$procmux$164_CMP $flatten\FSM.$procmux$258_CMP $flatten\FSM.$procmux$136_CMP $flatten\FSM.$procmux$256_CMP $flatten\FSM.$procmux$123_CMP $flatten\FSM.$procmux$108_CMP $auto$opt_reduce.cc:134:opt_pmux$794 }
+    New ctrl vector for $pmux cell $flatten\POINT_ADD.$procmux$458: { $flatten\POINT_ADD.$procmux$465_CMP $auto$opt_reduce.cc:134:opt_pmux$796 }
+    New ctrl vector for $pmux cell $flatten\POINT_DOUBLE.$procmux$327: { $flatten\POINT_DOUBLE.$procmux$337_CMP $flatten\POINT_DOUBLE.$procmux$334_CMP $auto$opt_reduce.cc:134:opt_pmux$798 }
+  Optimizing cells in module \top_module.
+Performed a total of 3 changes.
+
+14.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+Removed a total of 0 cells.
+
+14.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+
+14.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top_module..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+14.6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top_module.
+Performed a total of 0 changes.
+
+14.6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+Removed a total of 0 cells.
+
+14.6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+
+14.6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.6.23. Finished OPT passes. (There is nothing left to do.)
+
+14.7. Executing FSM pass (extract and optimize FSM).
+
+14.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking top_module.FSM.current_state as FSM state register:
+    Circuit seems to be self-resetting.
+Not marking top_module.POINT_ADD.X2 as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking top_module.POINT_ADD.Y2 as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking top_module.POINT_ADD.state as FSM state register:
+    Circuit seems to be self-resetting.
+Not marking top_module.POINT_DOUBLE.state as FSM state register:
+    Circuit seems to be self-resetting.
+
+14.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+14.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+14.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+
+14.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+14.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+14.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+14.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+14.8. Executing OPT pass (performing simple optimizations).
+
+14.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+Removed a total of 0 cells.
+
+14.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top_module..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+14.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top_module.
+Performed a total of 0 changes.
+
+14.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+Removed a total of 0 cells.
+
+14.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$749 ($adff) from module top_module (D = \k, Q = \k_reg).
+Adding EN signal on $procdff$748 ($adff) from module top_module (D = $0\Py[191:0], Q = \Py).
+Adding EN signal on $procdff$747 ($adff) from module top_module (D = $0\Px[191:0], Q = \Px).
+Adding EN signal on $procdff$746 ($adff) from module top_module (D = $0\Py_out[191:0], Q = \Py_out).
+Adding EN signal on $procdff$745 ($adff) from module top_module (D = $0\Px_out[191:0], Q = \Px_out).
+Adding EN signal on $flatten\POINT_DOUBLE.\mul1.$procdff$791 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.\mul1.$0\count[7:0], Q = \POINT_DOUBLE.mul1.count).
+Adding EN signal on $flatten\POINT_DOUBLE.\mul1.$procdff$790 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.\mul1.$0\b_reg[191:0], Q = \POINT_DOUBLE.mul1.b_reg).
+Adding EN signal on $flatten\POINT_DOUBLE.\mul1.$procdff$789 ($adff) from module top_module (D = \POINT_DOUBLE.mul_a, Q = \POINT_DOUBLE.mul1.a_reg).
+Adding EN signal on $flatten\POINT_DOUBLE.\mul1.$procdff$788 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.\mul1.$0\r[191:0], Q = \POINT_DOUBLE.mul1.r).
+Adding EN signal on $flatten\POINT_DOUBLE.\mul1.$procdff$786 ($adff) from module top_module (D = \POINT_DOUBLE.mul1.r_next, Q = \POINT_DOUBLE.mul1.result).
+Adding EN signal on $flatten\POINT_DOUBLE.\inv1.$procdff$785 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.\inv1.$0\x2[191:0], Q = \POINT_DOUBLE.inv1.x2).
+Adding EN signal on $flatten\POINT_DOUBLE.\inv1.$procdff$784 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.\inv1.$0\x1[191:0], Q = \POINT_DOUBLE.inv1.x1).
+Adding EN signal on $flatten\POINT_DOUBLE.\inv1.$procdff$783 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.\inv1.$0\v[191:0] [191:1], Q = \POINT_DOUBLE.inv1.v [191:1]).
+Adding EN signal on $flatten\POINT_DOUBLE.\inv1.$procdff$783 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.\inv1.$0\v[191:0] [0], Q = \POINT_DOUBLE.inv1.v [0]).
+Adding EN signal on $flatten\POINT_DOUBLE.\inv1.$procdff$782 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.\inv1.$0\u[191:0] [191:1], Q = \POINT_DOUBLE.inv1.u [191:1]).
+Adding EN signal on $flatten\POINT_DOUBLE.\inv1.$procdff$782 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.\inv1.$0\u[191:0] [0], Q = \POINT_DOUBLE.inv1.u [0]).
+Adding EN signal on $flatten\POINT_DOUBLE.\inv1.$procdff$781 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.\inv1.$0\inv[191:0], Q = \POINT_DOUBLE.inv1.inv).
+Adding EN signal on $flatten\POINT_DOUBLE.\inv1.$procdff$780 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.\inv1.$0\busy[0:0], Q = \POINT_DOUBLE.inv1.busy).
+Adding EN signal on $flatten\POINT_DOUBLE.$procdff$764 ($adff) from module top_module (D = \POINT_DOUBLE.numerator, Q = \POINT_DOUBLE.numerator_reg).
+Adding EN signal on $flatten\POINT_DOUBLE.$procdff$763 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.$0\mul_b[191:0], Q = \POINT_DOUBLE.mul_b).
+Adding EN signal on $flatten\POINT_DOUBLE.$procdff$762 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.$0\mul_a[191:0], Q = \POINT_DOUBLE.mul_a).
+Adding EN signal on $flatten\POINT_DOUBLE.$procdff$759 ($adff) from module top_module (D = \POINT_DOUBLE.sub2.b, Q = \POINT_DOUBLE.X3).
+Adding EN signal on $flatten\POINT_DOUBLE.$procdff$758 ($adff) from module top_module (D = \POINT_DOUBLE.mul1.result, Q = \POINT_DOUBLE.lambda).
+Adding EN signal on $flatten\POINT_DOUBLE.$procdff$757 ($adff) from module top_module (D = \Py, Q = \POINT_DOUBLE.Y1).
+Adding EN signal on $flatten\POINT_DOUBLE.$procdff$756 ($adff) from module top_module (D = \Px, Q = \POINT_DOUBLE.X1).
+Adding EN signal on $flatten\POINT_DOUBLE.$procdff$755 ($adff) from module top_module (D = $flatten\POINT_DOUBLE.$0\state[2:0], Q = \POINT_DOUBLE.state).
+Adding EN signal on $flatten\POINT_DOUBLE.$procdff$754 ($adff) from module top_module (D = \POINT_DOUBLE.y3_temp, Q = \POINT_DOUBLE.y3).
+Adding EN signal on $flatten\POINT_DOUBLE.$procdff$753 ($adff) from module top_module (D = \POINT_DOUBLE.X3, Q = \POINT_DOUBLE.x3).
+Adding EN signal on $flatten\POINT_ADD.\u4.$procdff$791 ($adff) from module top_module (D = $flatten\POINT_ADD.\u4.$0\count[7:0], Q = \POINT_ADD.u4.count).
+Adding EN signal on $flatten\POINT_ADD.\u4.$procdff$790 ($adff) from module top_module (D = $flatten\POINT_ADD.\u4.$0\b_reg[191:0], Q = \POINT_ADD.u4.b_reg).
+Adding EN signal on $flatten\POINT_ADD.\u4.$procdff$789 ($adff) from module top_module (D = \POINT_ADD.mul_a, Q = \POINT_ADD.u4.a_reg).
+Adding EN signal on $flatten\POINT_ADD.\u4.$procdff$788 ($adff) from module top_module (D = $flatten\POINT_ADD.\u4.$0\r[191:0], Q = \POINT_ADD.u4.r).
+Adding EN signal on $flatten\POINT_ADD.\u4.$procdff$786 ($adff) from module top_module (D = \POINT_ADD.u4.r_next, Q = \POINT_ADD.u4.result).
+Adding EN signal on $flatten\POINT_ADD.\u3.$procdff$785 ($adff) from module top_module (D = $flatten\POINT_ADD.\u3.$0\x2[191:0], Q = \POINT_ADD.u3.x2).
+Adding EN signal on $flatten\POINT_ADD.\u3.$procdff$784 ($adff) from module top_module (D = $flatten\POINT_ADD.\u3.$0\x1[191:0], Q = \POINT_ADD.u3.x1).
+Adding EN signal on $flatten\POINT_ADD.\u3.$procdff$783 ($adff) from module top_module (D = $flatten\POINT_ADD.\u3.$0\v[191:0] [191:1], Q = \POINT_ADD.u3.v [191:1]).
+Adding EN signal on $flatten\POINT_ADD.\u3.$procdff$783 ($adff) from module top_module (D = $flatten\POINT_ADD.\u3.$0\v[191:0] [0], Q = \POINT_ADD.u3.v [0]).
+Adding EN signal on $flatten\POINT_ADD.\u3.$procdff$782 ($adff) from module top_module (D = $flatten\POINT_ADD.\u3.$0\u[191:0] [191:1], Q = \POINT_ADD.u3.u [191:1]).
+Adding EN signal on $flatten\POINT_ADD.\u3.$procdff$782 ($adff) from module top_module (D = $flatten\POINT_ADD.\u3.$0\u[191:0] [0], Q = \POINT_ADD.u3.u [0]).
+Adding EN signal on $flatten\POINT_ADD.\u3.$procdff$781 ($adff) from module top_module (D = $flatten\POINT_ADD.\u3.$0\inv[191:0], Q = \POINT_ADD.u3.inv).
+Adding EN signal on $flatten\POINT_ADD.\u3.$procdff$780 ($adff) from module top_module (D = $flatten\POINT_ADD.\u3.$0\busy[0:0], Q = \POINT_ADD.u3.busy).
+Adding EN signal on $flatten\POINT_ADD.$procdff$778 ($adff) from module top_module (D = $flatten\POINT_ADD.$0\mul_b[191:0], Q = \POINT_ADD.mul_b).
+Adding EN signal on $flatten\POINT_ADD.$procdff$777 ($adff) from module top_module (D = $flatten\POINT_ADD.$0\mul_a[191:0], Q = \POINT_ADD.mul_a).
+Adding EN signal on $flatten\POINT_ADD.$procdff$774 ($adff) from module top_module (D = \POINT_ADD.u8.b, Q = \POINT_ADD.X3).
+Adding EN signal on $flatten\POINT_ADD.$procdff$773 ($adff) from module top_module (D = \POINT_ADD.u4.result, Q = \POINT_ADD.lambda).
+Adding EN signal on $flatten\POINT_ADD.$procdff$772 ($adff) from module top_module (D = 192'000001110001100100101011100101011111111111001000110110100111100001100011000100000001000111101101011010110010010011001101110101010111001111111001011101111010000100011110011110010100100000010001, Q = \POINT_ADD.Y2).
+Adding EN signal on $flatten\POINT_ADD.$procdff$771 ($adff) from module top_module (D = 192'000110001000110110101000000011101011000000110000100100001111011001111100101111110010000011101011010000111010000110001000000000001111010011111111000010101111110110000010111111110001000000010010, Q = \POINT_ADD.X2).
+Adding EN signal on $flatten\POINT_ADD.$procdff$770 ($adff) from module top_module (D = \Py, Q = \POINT_ADD.Y1).
+Adding EN signal on $flatten\POINT_ADD.$procdff$769 ($adff) from module top_module (D = \Px, Q = \POINT_ADD.X1).
+Adding EN signal on $flatten\POINT_ADD.$procdff$768 ($adff) from module top_module (D = $flatten\POINT_ADD.$0\state[2:0], Q = \POINT_ADD.state).
+Adding EN signal on $flatten\POINT_ADD.$procdff$767 ($adff) from module top_module (D = \POINT_ADD.y3_temp, Q = \POINT_ADD.y3).
+Adding EN signal on $flatten\POINT_ADD.$procdff$766 ($adff) from module top_module (D = \POINT_ADD.X3, Q = \POINT_ADD.x3).
+Adding EN signal on $flatten\FSM.$procdff$751 ($adff) from module top_module (D = \FSM.next_state, Q = \FSM.current_state).
+Adding EN signal on $flatten\FSM.$procdff$750 ($adff) from module top_module (D = $flatten\FSM.$0\bit_index[7:0], Q = \FSM.bit_index).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 2 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 3 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 5 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 6 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 7 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 8 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 9 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 10 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 11 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 13 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 14 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 15 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 24 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 26 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 27 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 28 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 29 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 30 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 33 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 40 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 42 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 44 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 45 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 46 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 47 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 56 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 57 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 59 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 64 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 65 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 66 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 67 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 68 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 69 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 70 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 71 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 72 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 73 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 74 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 76 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 77 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 78 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 81 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 82 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 83 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 84 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 86 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 90 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 91 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 92 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 93 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 95 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 98 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 100 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 104 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 105 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 106 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 107 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 108 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 110 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 111 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 118 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 120 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 121 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 127 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 128 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 131 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 136 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 137 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 138 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 139 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 141 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 142 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 144 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 145 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 146 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 147 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 150 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 151 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 152 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 153 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 154 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 155 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 158 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 160 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 164 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 165 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 166 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 167 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 168 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 169 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 170 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 172 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 174 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 177 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 180 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 181 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 182 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 184 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 185 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 186 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 189 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 190 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 191 on $auto$ff.cc:266:slice$1135 ($adffe) from module top_module.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 2 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 3 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 5 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 6 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 7 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 8 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 9 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 10 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 12 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 13 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 15 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 17 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 18 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 23 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 24 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 29 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 30 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 31 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 33 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 34 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 35 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 36 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 38 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 43 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 47 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 49 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 50 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 58 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 59 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 63 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 65 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 67 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 69 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 73 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 76 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 77 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 80 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 81 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 83 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 84 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 86 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 87 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 90 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 92 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 95 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 97 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 100 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 105 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 106 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 107 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 109 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 110 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 111 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 112 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 113 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 114 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 115 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 117 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 118 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 119 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 122 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 123 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 124 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 127 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 128 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 129 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 130 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 135 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 136 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 138 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 141 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 144 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 145 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 146 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 148 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 149 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 161 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 163 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 165 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 166 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 170 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 172 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 174 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 175 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 177 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 178 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 181 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 182 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 183 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 187 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 188 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 189 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 190 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+Setting constant 0-bit at position 191 on $auto$ff.cc:266:slice$1132 ($adffe) from module top_module.
+
+14.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+Removed 39 unused cells and 39 unused wires.
+<suppressed ~40 debug messages>
+
+14.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+<suppressed ~29 debug messages>
+
+14.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top_module..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+14.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top_module.
+Performed a total of 0 changes.
+
+14.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+<suppressed ~300 debug messages>
+Removed a total of 100 cells.
+
+14.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+Removed 0 unused cells and 98 unused wires.
+<suppressed ~1 debug messages>
+
+14.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top_module..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~67 debug messages>
+
+14.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top_module.
+Performed a total of 0 changes.
+
+14.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+Removed a total of 0 cells.
+
+14.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+
+14.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.8.23. Finished OPT passes. (There is nothing left to do.)
+
+14.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 5 bits (of 192) from mux cell top_module.$procmux$59 ($mux).
+Removed top 3 bits (of 192) from mux cell top_module.$procmux$70 ($mux).
+Removed top 1 bits (of 3) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$841 ($ne).
+Removed top 1 bits (of 4) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$839 ($ne).
+Removed top 1 bits (of 7) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$835 ($ne).
+Removed top 3 bits (of 5) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$833 ($ne).
+Removed top 1 bits (of 3) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$816 ($ne).
+Removed top 3 bits (of 6) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$848 ($ne).
+Removed top 86 bits (of 87) from FF cell top_module.$auto$ff.cc:266:slice$1177 ($adffe).
+Removed top 2 bits (of 4) from port B of cell top_module.$flatten\FSM.$procmux$258_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell top_module.$flatten\FSM.$procmux$256_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$993 ($ne).
+Removed top 3 bits (of 4) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$919 ($ne).
+Removed top 2 bits (of 4) from port B of cell top_module.$flatten\FSM.$procmux$164_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell top_module.$flatten\FSM.$procmux$136_CMP0 ($eq).
+Removed top 2 bits (of 4) from mux cell top_module.$flatten\FSM.$procmux$131 ($mux).
+Removed top 1 bits (of 4) from port B of cell top_module.$flatten\FSM.$procmux$123_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell top_module.$flatten\FSM.$procmux$108_CMP0 ($eq).
+Removed top 31 bits (of 32) from port B of cell top_module.$flatten\FSM.$sub$../rtl/ecc_fsm.v:68$42 ($sub).
+Removed top 24 bits (of 32) from port Y of cell top_module.$flatten\FSM.$sub$../rtl/ecc_fsm.v:68$42 ($sub).
+Removed top 3 bits (of 4) from port B of cell top_module.$flatten\FSM.$eq$../rtl/ecc_fsm.v:65$41 ($eq).
+Removed top 4 bits (of 7) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$850 ($ne).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_ADD.\u10.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_ADD.\u10.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_ADD.\u10.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_ADD.\u8.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_ADD.\u8.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_ADD.\u8.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_ADD.\u7.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_ADD.\u7.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_ADD.\u7.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_ADD.\u6.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_ADD.\u6.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_ADD.\u6.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port B of cell top_module.$flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:37$12 ($sub).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_ADD.\u4.$ternary$../rtl/mod_multi.v:37$14 ($mux).
+Removed top 31 bits (of 32) from port B of cell top_module.$flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:65$19 ($sub).
+Removed top 24 bits (of 32) from port Y of cell top_module.$flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:65$19 ($sub).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_ADD.\u4.\ADD.$ternary$../rtl/mod_add.v:11$5 ($mux).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_ADD.\u4.\ADD.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_ADD.\u4.\ADD.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 191 bits (of 192) from port B of cell top_module.$flatten\POINT_ADD.\u3.$eq$../rtl/mod_inv.v:60$28 ($eq).
+Removed top 191 bits (of 192) from port B of cell top_module.$flatten\POINT_ADD.\u3.$eq$../rtl/mod_inv.v:62$29 ($eq).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_ADD.\u3.\SUB1.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_ADD.\u3.\SUB2.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_ADD.\u2.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_ADD.\u2.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_ADD.\u2.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_ADD.\u1.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_ADD.\u1.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_ADD.\u1.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 96 bits (of 97) from FF cell top_module.$auto$ff.cc:266:slice$1178 ($adffe).
+Removed top 2 bits (of 3) from port B of cell top_module.$flatten\POINT_ADD.$procmux$465_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell top_module.$flatten\POINT_ADD.$procmux$462_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell top_module.$flatten\POINT_ADD.$procmux$459_CMP0 ($eq).
+Removed top 3 bits (of 192) from port B of cell top_module.$flatten\POINT_ADD.\u7.$sub$../rtl/mod_sub.v:12$6 ($sub).
+Removed top 1 bits (of 193) from port B of cell top_module.$flatten\POINT_ADD.\u4.$ge$../rtl/mod_multi.v:37$11 ($ge).
+Removed top 3 bits (of 192) from port A of cell top_module.$flatten\POINT_ADD.\u2.$sub$../rtl/mod_sub.v:12$6 ($sub).
+Removed top 5 bits (of 192) from port A of cell top_module.$flatten\POINT_ADD.\u1.$sub$../rtl/mod_sub.v:12$6 ($sub).
+Removed top 1 bits (of 2) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$1171 ($ne).
+Removed top 1 bits (of 2) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$1169 ($ne).
+Removed top 2 bits (of 3) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$1167 ($ne).
+Removed top 3 bits (of 4) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$1096 ($ne).
+Removed top 4 bits (of 7) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$1027 ($ne).
+Removed top 3 bits (of 6) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$1025 ($ne).
+Removed top 1 bits (of 3) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$1018 ($ne).
+Removed top 1 bits (of 4) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$1016 ($ne).
+Removed top 1 bits (of 7) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$1012 ($ne).
+Removed top 3 bits (of 5) from port B of cell top_module.$auto$opt_dff.cc:195:make_patterns_logic$1010 ($ne).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_DOUBLE.\sub3.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_DOUBLE.\sub3.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_DOUBLE.\sub3.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_DOUBLE.\sub2.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_DOUBLE.\sub2.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_DOUBLE.\sub2.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_DOUBLE.\sub1.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_DOUBLE.\sub1.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_DOUBLE.\sub1.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port B of cell top_module.$flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:37$12 ($sub).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_DOUBLE.\mul1.$ternary$../rtl/mod_multi.v:37$14 ($mux).
+Removed top 31 bits (of 32) from port B of cell top_module.$flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:65$19 ($sub).
+Removed top 24 bits (of 32) from port Y of cell top_module.$flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:65$19 ($sub).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_DOUBLE.\mul1.\ADD.$ternary$../rtl/mod_add.v:11$5 ($mux).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_DOUBLE.\mul1.\ADD.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_DOUBLE.\mul1.\ADD.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 191 bits (of 192) from port B of cell top_module.$flatten\POINT_DOUBLE.\inv1.$eq$../rtl/mod_inv.v:60$28 ($eq).
+Removed top 191 bits (of 192) from port B of cell top_module.$flatten\POINT_DOUBLE.\inv1.$eq$../rtl/mod_inv.v:62$29 ($eq).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_DOUBLE.\inv1.\SUB1.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_DOUBLE.\inv1.\SUB2.$ternary$../rtl/mod_sub.v:13$10 ($mux).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_DOUBLE.\add5.$ternary$../rtl/mod_add.v:11$5 ($mux).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_DOUBLE.\add4.$ternary$../rtl/mod_add.v:11$5 ($mux).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_DOUBLE.\add3.$ternary$../rtl/mod_add.v:11$5 ($mux).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_DOUBLE.\add2.$ternary$../rtl/mod_add.v:11$5 ($mux).
+Removed top 1 bits (of 193) from mux cell top_module.$flatten\POINT_DOUBLE.\add1.$ternary$../rtl/mod_add.v:11$5 ($mux).
+Removed top 1 bits (of 3) from port B of cell top_module.$flatten\POINT_DOUBLE.$procmux$334_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell top_module.$flatten\POINT_DOUBLE.$procmux$331_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell top_module.$flatten\POINT_DOUBLE.$procmux$322_CMP0 ($eq).
+Removed top 1 bits (of 193) from port B of cell top_module.$flatten\POINT_DOUBLE.\mul1.$ge$../rtl/mod_multi.v:37$11 ($ge).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:37$12 ($sub).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:37$12 ($sub).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_ADD.\u3.\SUB1.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_ADD.\u3.\SUB1.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_ADD.\u3.\SUB2.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_ADD.\u3.\SUB2.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:37$12 ($sub).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:37$12 ($sub).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_DOUBLE.\inv1.\SUB1.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_DOUBLE.\inv1.\SUB1.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_DOUBLE.\inv1.\SUB2.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_DOUBLE.\inv1.\SUB2.$add$../rtl/mod_sub.v:13$8 ($add).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_DOUBLE.\add5.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_DOUBLE.\add5.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_DOUBLE.\add4.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_DOUBLE.\add4.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_DOUBLE.\add3.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_DOUBLE.\add3.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_DOUBLE.\add2.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_DOUBLE.\add2.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 1 bits (of 193) from port Y of cell top_module.$flatten\POINT_DOUBLE.\add1.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 1 bits (of 193) from port A of cell top_module.$flatten\POINT_DOUBLE.\add1.$sub$../rtl/mod_add.v:11$3 ($sub).
+Removed top 2 bits (of 4) from wire top_module.$flatten\FSM.$7\next_state[3:0].
+Removed top 1 bits (of 4) from wire top_module.$flatten\FSM.$8\next_state[3:0].
+Removed top 24 bits (of 32) from wire top_module.$flatten\FSM.$sub$../rtl/ecc_fsm.v:68$42_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_ADD.\u1.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_ADD.\u10.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_ADD.\u2.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_ADD.\u3.\SUB1.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_ADD.\u3.\SUB2.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:37$12_Y.
+Removed top 24 bits (of 32) from wire top_module.$flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:65$19_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_ADD.\u4.\ADD.$sub$../rtl/mod_add.v:11$3_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_ADD.\u6.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_ADD.\u7.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_ADD.\u8.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_DOUBLE.\add1.$sub$../rtl/mod_add.v:11$3_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_DOUBLE.\add2.$sub$../rtl/mod_add.v:11$3_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_DOUBLE.\add3.$sub$../rtl/mod_add.v:11$3_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_DOUBLE.\add4.$sub$../rtl/mod_add.v:11$3_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_DOUBLE.\add5.$sub$../rtl/mod_add.v:11$3_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_DOUBLE.\inv1.\SUB1.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_DOUBLE.\inv1.\SUB2.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:37$12_Y.
+Removed top 24 bits (of 32) from wire top_module.$flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:65$19_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_DOUBLE.\mul1.\ADD.$sub$../rtl/mod_add.v:11$3_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_DOUBLE.\sub1.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_DOUBLE.\sub2.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 1 bits (of 193) from wire top_module.$flatten\POINT_DOUBLE.\sub3.$add$../rtl/mod_sub.v:13$8_Y.
+Removed top 5 bits (of 192) from wire top_module.$procmux$59_Y.
+Removed top 3 bits (of 192) from wire top_module.$procmux$70_Y.
+
+14.10. Executing PEEPOPT pass (run peephole optimizers).
+
+14.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+Removed 0 unused cells and 51 unused wires.
+<suppressed ~1 debug messages>
+
+14.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module top_module:
+  creating $macc model for $flatten\FSM.$sub$../rtl/ecc_fsm.v:68$42 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u1.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_ADD.\u1.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u10.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_ADD.\u10.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u2.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_ADD.\u2.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u3.$add$../rtl/mod_inv.v:35$20 ($add).
+  creating $macc model for $flatten\POINT_ADD.\u3.$add$../rtl/mod_inv.v:36$21 ($add).
+  creating $macc model for $flatten\POINT_ADD.\u3.$sub$../rtl/mod_inv.v:71$35 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u3.$sub$../rtl/mod_inv.v:74$36 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u3.\SUB1.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_ADD.\u3.\SUB1.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u3.\SUB2.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_ADD.\u3.\SUB2.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:37$12 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:65$19 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u4.\ADD.$add$../rtl/mod_add.v:10$1 ($add).
+  creating $macc model for $flatten\POINT_ADD.\u4.\ADD.$sub$../rtl/mod_add.v:11$3 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u6.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_ADD.\u6.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u7.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_ADD.\u7.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $macc model for $flatten\POINT_ADD.\u8.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_ADD.\u8.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\add1.$add$../rtl/mod_add.v:10$1 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\add1.$sub$../rtl/mod_add.v:11$3 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\add2.$add$../rtl/mod_add.v:10$1 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\add2.$sub$../rtl/mod_add.v:11$3 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\add3.$add$../rtl/mod_add.v:10$1 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\add3.$sub$../rtl/mod_add.v:11$3 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\add4.$add$../rtl/mod_add.v:10$1 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\add4.$sub$../rtl/mod_add.v:11$3 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\add5.$add$../rtl/mod_add.v:10$1 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\add5.$sub$../rtl/mod_add.v:11$3 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\inv1.$add$../rtl/mod_inv.v:35$20 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\inv1.$add$../rtl/mod_inv.v:36$21 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\inv1.$sub$../rtl/mod_inv.v:71$35 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\inv1.$sub$../rtl/mod_inv.v:74$36 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\inv1.\SUB1.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\inv1.\SUB1.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\inv1.\SUB2.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\inv1.\SUB2.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:37$12 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:65$19 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\mul1.\ADD.$add$../rtl/mod_add.v:10$1 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\mul1.\ADD.$sub$../rtl/mod_add.v:11$3 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\sub1.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\sub1.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\sub2.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\sub2.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $macc model for $flatten\POINT_DOUBLE.\sub3.$add$../rtl/mod_sub.v:13$8 ($add).
+  creating $macc model for $flatten\POINT_DOUBLE.\sub3.$sub$../rtl/mod_sub.v:12$6 ($sub).
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\sub3.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\sub3.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\sub2.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\sub2.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\sub1.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\sub1.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\mul1.\ADD.$sub$../rtl/mod_add.v:11$3.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\mul1.\ADD.$add$../rtl/mod_add.v:10$1.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:65$19.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:37$12.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\inv1.\SUB2.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\inv1.\SUB2.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\inv1.\SUB1.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\inv1.\SUB1.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\inv1.$sub$../rtl/mod_inv.v:74$36.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\inv1.$sub$../rtl/mod_inv.v:71$35.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\inv1.$add$../rtl/mod_inv.v:36$21.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\inv1.$add$../rtl/mod_inv.v:35$20.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\add5.$sub$../rtl/mod_add.v:11$3.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\add5.$add$../rtl/mod_add.v:10$1.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\add4.$sub$../rtl/mod_add.v:11$3.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\add4.$add$../rtl/mod_add.v:10$1.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\add3.$sub$../rtl/mod_add.v:11$3.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\add3.$add$../rtl/mod_add.v:10$1.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\add2.$sub$../rtl/mod_add.v:11$3.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\add2.$add$../rtl/mod_add.v:10$1.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\add1.$sub$../rtl/mod_add.v:11$3.
+  creating $alu model for $macc $flatten\POINT_DOUBLE.\add1.$add$../rtl/mod_add.v:10$1.
+  creating $alu model for $macc $flatten\POINT_ADD.\u8.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_ADD.\u8.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\POINT_ADD.\u7.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_ADD.\u7.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\POINT_ADD.\u6.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_ADD.\u6.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\POINT_ADD.\u4.\ADD.$sub$../rtl/mod_add.v:11$3.
+  creating $alu model for $macc $flatten\POINT_ADD.\u4.\ADD.$add$../rtl/mod_add.v:10$1.
+  creating $alu model for $macc $flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:65$19.
+  creating $alu model for $macc $flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:37$12.
+  creating $alu model for $macc $flatten\POINT_ADD.\u3.\SUB2.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_ADD.\u3.\SUB2.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\POINT_ADD.\u3.\SUB1.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_ADD.\u3.\SUB1.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\POINT_ADD.\u3.$sub$../rtl/mod_inv.v:74$36.
+  creating $alu model for $macc $flatten\POINT_ADD.\u3.$sub$../rtl/mod_inv.v:71$35.
+  creating $alu model for $macc $flatten\POINT_ADD.\u3.$add$../rtl/mod_inv.v:36$21.
+  creating $alu model for $macc $flatten\POINT_ADD.\u3.$add$../rtl/mod_inv.v:35$20.
+  creating $alu model for $macc $flatten\POINT_ADD.\u2.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_ADD.\u2.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\POINT_ADD.\u10.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_ADD.\u10.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\POINT_ADD.\u1.$sub$../rtl/mod_sub.v:12$6.
+  creating $alu model for $macc $flatten\POINT_ADD.\u1.$add$../rtl/mod_sub.v:13$8.
+  creating $alu model for $macc $flatten\FSM.$sub$../rtl/ecc_fsm.v:68$42.
+  creating $alu model for $flatten\POINT_ADD.\u3.$ge$../rtl/mod_inv.v:70$34 ($ge): merged with $flatten\POINT_ADD.\u3.$sub$../rtl/mod_inv.v:74$36.
+  creating $alu model for $flatten\POINT_ADD.\u4.$ge$../rtl/mod_multi.v:37$11 ($ge): new $alu
+  creating $alu model for $flatten\POINT_ADD.\u4.\ADD.$ge$../rtl/mod_add.v:11$2 ($ge): new $alu
+  creating $alu model for $flatten\POINT_DOUBLE.\add1.$ge$../rtl/mod_add.v:11$2 ($ge): new $alu
+  creating $alu model for $flatten\POINT_DOUBLE.\add2.$ge$../rtl/mod_add.v:11$2 ($ge): new $alu
+  creating $alu model for $flatten\POINT_DOUBLE.\add3.$ge$../rtl/mod_add.v:11$2 ($ge): new $alu
+  creating $alu model for $flatten\POINT_DOUBLE.\add4.$ge$../rtl/mod_add.v:11$2 ($ge): new $alu
+  creating $alu model for $flatten\POINT_DOUBLE.\add5.$ge$../rtl/mod_add.v:11$2 ($ge): new $alu
+  creating $alu model for $flatten\POINT_DOUBLE.\inv1.$ge$../rtl/mod_inv.v:70$34 ($ge): merged with $flatten\POINT_DOUBLE.\inv1.$sub$../rtl/mod_inv.v:74$36.
+  creating $alu model for $flatten\POINT_DOUBLE.\mul1.$ge$../rtl/mod_multi.v:37$11 ($ge): new $alu
+  creating $alu model for $flatten\POINT_DOUBLE.\mul1.\ADD.$ge$../rtl/mod_add.v:11$2 ($ge): new $alu
+  creating $alu cell for $flatten\POINT_DOUBLE.\mul1.\ADD.$ge$../rtl/mod_add.v:11$2: $auto$alumacc.cc:485:replace_alu$1217
+  creating $alu cell for $flatten\POINT_DOUBLE.\mul1.$ge$../rtl/mod_multi.v:37$11: $auto$alumacc.cc:485:replace_alu$1226
+  creating $alu cell for $flatten\POINT_DOUBLE.\add5.$ge$../rtl/mod_add.v:11$2: $auto$alumacc.cc:485:replace_alu$1235
+  creating $alu cell for $flatten\POINT_DOUBLE.\add4.$ge$../rtl/mod_add.v:11$2: $auto$alumacc.cc:485:replace_alu$1244
+  creating $alu cell for $flatten\POINT_DOUBLE.\add3.$ge$../rtl/mod_add.v:11$2: $auto$alumacc.cc:485:replace_alu$1253
+  creating $alu cell for $flatten\POINT_DOUBLE.\add2.$ge$../rtl/mod_add.v:11$2: $auto$alumacc.cc:485:replace_alu$1262
+  creating $alu cell for $flatten\POINT_DOUBLE.\add1.$ge$../rtl/mod_add.v:11$2: $auto$alumacc.cc:485:replace_alu$1271
+  creating $alu cell for $flatten\POINT_ADD.\u4.\ADD.$ge$../rtl/mod_add.v:11$2: $auto$alumacc.cc:485:replace_alu$1280
+  creating $alu cell for $flatten\POINT_ADD.\u4.$ge$../rtl/mod_multi.v:37$11: $auto$alumacc.cc:485:replace_alu$1289
+  creating $alu cell for $flatten\FSM.$sub$../rtl/ecc_fsm.v:68$42: $auto$alumacc.cc:485:replace_alu$1298
+  creating $alu cell for $flatten\POINT_ADD.\u1.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1301
+  creating $alu cell for $flatten\POINT_ADD.\u1.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1304
+  creating $alu cell for $flatten\POINT_ADD.\u10.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1307
+  creating $alu cell for $flatten\POINT_ADD.\u10.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1310
+  creating $alu cell for $flatten\POINT_ADD.\u2.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1313
+  creating $alu cell for $flatten\POINT_ADD.\u2.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1316
+  creating $alu cell for $flatten\POINT_ADD.\u3.$add$../rtl/mod_inv.v:35$20: $auto$alumacc.cc:485:replace_alu$1319
+  creating $alu cell for $flatten\POINT_ADD.\u3.$add$../rtl/mod_inv.v:36$21: $auto$alumacc.cc:485:replace_alu$1322
+  creating $alu cell for $flatten\POINT_ADD.\u3.$sub$../rtl/mod_inv.v:71$35: $auto$alumacc.cc:485:replace_alu$1325
+  creating $alu cell for $flatten\POINT_ADD.\u3.$sub$../rtl/mod_inv.v:74$36, $flatten\POINT_ADD.\u3.$ge$../rtl/mod_inv.v:70$34: $auto$alumacc.cc:485:replace_alu$1328
+  creating $alu cell for $flatten\POINT_ADD.\u3.\SUB1.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1337
+  creating $alu cell for $flatten\POINT_ADD.\u3.\SUB1.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1340
+  creating $alu cell for $flatten\POINT_ADD.\u3.\SUB2.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1343
+  creating $alu cell for $flatten\POINT_ADD.\u3.\SUB2.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1346
+  creating $alu cell for $flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:37$12: $auto$alumacc.cc:485:replace_alu$1349
+  creating $alu cell for $flatten\POINT_ADD.\u4.$sub$../rtl/mod_multi.v:65$19: $auto$alumacc.cc:485:replace_alu$1352
+  creating $alu cell for $flatten\POINT_ADD.\u4.\ADD.$add$../rtl/mod_add.v:10$1: $auto$alumacc.cc:485:replace_alu$1355
+  creating $alu cell for $flatten\POINT_ADD.\u4.\ADD.$sub$../rtl/mod_add.v:11$3: $auto$alumacc.cc:485:replace_alu$1358
+  creating $alu cell for $flatten\POINT_ADD.\u6.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1361
+  creating $alu cell for $flatten\POINT_ADD.\u6.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1364
+  creating $alu cell for $flatten\POINT_ADD.\u7.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1367
+  creating $alu cell for $flatten\POINT_ADD.\u7.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1370
+  creating $alu cell for $flatten\POINT_ADD.\u8.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1373
+  creating $alu cell for $flatten\POINT_ADD.\u8.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1376
+  creating $alu cell for $flatten\POINT_DOUBLE.\add1.$add$../rtl/mod_add.v:10$1: $auto$alumacc.cc:485:replace_alu$1379
+  creating $alu cell for $flatten\POINT_DOUBLE.\add1.$sub$../rtl/mod_add.v:11$3: $auto$alumacc.cc:485:replace_alu$1382
+  creating $alu cell for $flatten\POINT_DOUBLE.\add2.$add$../rtl/mod_add.v:10$1: $auto$alumacc.cc:485:replace_alu$1385
+  creating $alu cell for $flatten\POINT_DOUBLE.\add2.$sub$../rtl/mod_add.v:11$3: $auto$alumacc.cc:485:replace_alu$1388
+  creating $alu cell for $flatten\POINT_DOUBLE.\add3.$add$../rtl/mod_add.v:10$1: $auto$alumacc.cc:485:replace_alu$1391
+  creating $alu cell for $flatten\POINT_DOUBLE.\add3.$sub$../rtl/mod_add.v:11$3: $auto$alumacc.cc:485:replace_alu$1394
+  creating $alu cell for $flatten\POINT_DOUBLE.\add4.$add$../rtl/mod_add.v:10$1: $auto$alumacc.cc:485:replace_alu$1397
+  creating $alu cell for $flatten\POINT_DOUBLE.\add4.$sub$../rtl/mod_add.v:11$3: $auto$alumacc.cc:485:replace_alu$1400
+  creating $alu cell for $flatten\POINT_DOUBLE.\add5.$add$../rtl/mod_add.v:10$1: $auto$alumacc.cc:485:replace_alu$1403
+  creating $alu cell for $flatten\POINT_DOUBLE.\add5.$sub$../rtl/mod_add.v:11$3: $auto$alumacc.cc:485:replace_alu$1406
+  creating $alu cell for $flatten\POINT_DOUBLE.\inv1.$add$../rtl/mod_inv.v:35$20: $auto$alumacc.cc:485:replace_alu$1409
+  creating $alu cell for $flatten\POINT_DOUBLE.\inv1.$add$../rtl/mod_inv.v:36$21: $auto$alumacc.cc:485:replace_alu$1412
+  creating $alu cell for $flatten\POINT_DOUBLE.\inv1.$sub$../rtl/mod_inv.v:71$35: $auto$alumacc.cc:485:replace_alu$1415
+  creating $alu cell for $flatten\POINT_DOUBLE.\inv1.$sub$../rtl/mod_inv.v:74$36, $flatten\POINT_DOUBLE.\inv1.$ge$../rtl/mod_inv.v:70$34: $auto$alumacc.cc:485:replace_alu$1418
+  creating $alu cell for $flatten\POINT_DOUBLE.\inv1.\SUB1.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1427
+  creating $alu cell for $flatten\POINT_DOUBLE.\inv1.\SUB1.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1430
+  creating $alu cell for $flatten\POINT_DOUBLE.\inv1.\SUB2.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1433
+  creating $alu cell for $flatten\POINT_DOUBLE.\inv1.\SUB2.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1436
+  creating $alu cell for $flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:37$12: $auto$alumacc.cc:485:replace_alu$1439
+  creating $alu cell for $flatten\POINT_DOUBLE.\mul1.$sub$../rtl/mod_multi.v:65$19: $auto$alumacc.cc:485:replace_alu$1442
+  creating $alu cell for $flatten\POINT_DOUBLE.\mul1.\ADD.$add$../rtl/mod_add.v:10$1: $auto$alumacc.cc:485:replace_alu$1445
+  creating $alu cell for $flatten\POINT_DOUBLE.\mul1.\ADD.$sub$../rtl/mod_add.v:11$3: $auto$alumacc.cc:485:replace_alu$1448
+  creating $alu cell for $flatten\POINT_DOUBLE.\sub1.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1451
+  creating $alu cell for $flatten\POINT_DOUBLE.\sub1.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1454
+  creating $alu cell for $flatten\POINT_DOUBLE.\sub2.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1457
+  creating $alu cell for $flatten\POINT_DOUBLE.\sub2.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1460
+  creating $alu cell for $flatten\POINT_DOUBLE.\sub3.$add$../rtl/mod_sub.v:13$8: $auto$alumacc.cc:485:replace_alu$1463
+  creating $alu cell for $flatten\POINT_DOUBLE.\sub3.$sub$../rtl/mod_sub.v:12$6: $auto$alumacc.cc:485:replace_alu$1466
+  created 62 $alu and 0 $macc cells.
+
+14.13. Executing SHARE pass (SAT-based resource sharing).
+
+14.14. Executing OPT pass (performing simple optimizations).
+
+14.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+14.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top_module..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~67 debug messages>
+
+14.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top_module.
+Performed a total of 0 changes.
+
+14.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+Removed a total of 0 cells.
+
+14.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+Removed 0 unused cells and 11 unused wires.
+<suppressed ~1 debug messages>
+
+14.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top_module..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~67 debug messages>
+
+14.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top_module.
+Performed a total of 0 changes.
+
+14.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+Removed a total of 0 cells.
+
+14.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+
+14.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.14.16. Finished OPT passes. (There is nothing left to do.)
+
+14.15. Executing MEMORY pass.
+
+14.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+14.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+14.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+14.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+14.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+14.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+
+14.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+14.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+14.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+
+14.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+14.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+
+14.17. Executing OPT pass (performing simple optimizations).
+
+14.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+<suppressed ~151 debug messages>
+
+14.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+<suppressed ~5 debug messages>
+Removed a total of 1 cells.
+
+14.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+Removed 577 unused cells and 687 unused wires.
+<suppressed ~578 debug messages>
+
+14.17.5. Finished fast OPT passes.
+
+14.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+14.19. Executing OPT pass (performing simple optimizations).
+
+14.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+<suppressed ~2 debug messages>
+
+14.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+Removed a total of 0 cells.
+
+14.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top_module..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~51 debug messages>
+
+14.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top_module.
+    Consolidated identical input bits for $mux cell $flatten\FSM.$procmux$131:
+      Old ports: A=2'11, B=2'01, Y=$auto$wreduce.cc:461:run$1179 [1:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:461:run$1179 [1]
+      New connections: $auto$wreduce.cc:461:run$1179 [0] = 1'1
+    Consolidated identical input bits for $mux cell $flatten\FSM.$procmux$156:
+      Old ports: A=4'0011, B=4'1000, Y=$flatten\FSM.$4\next_state[3:0]
+      New ports: A=2'01, B=2'10, Y={ $flatten\FSM.$4\next_state[3:0] [3] $flatten\FSM.$4\next_state[3:0] [0] }
+      New connections: $flatten\FSM.$4\next_state[3:0] [2:1] = { 1'0 $flatten\FSM.$4\next_state[3:0] [0] }
+    New ctrl vector for $pmux cell $flatten\POINT_ADD.$procmux$542: { $flatten\POINT_ADD.$procmux$453_CMP $flatten\POINT_ADD.$procmux$465_CMP $flatten\POINT_ADD.$procmux$462_CMP $flatten\POINT_ADD.$procmux$459_CMP }
+    Consolidated identical input bits for $mux cell $flatten\POINT_ADD.\u4.$ternary$../rtl/mod_multi.v:37$14:
+      Old ports: A={ $auto$wreduce.cc:461:run$1187 [191:64] \POINT_ADD.u4.r [62:0] $auto$wreduce.cc:461:run$1187 [0] }, B={ \POINT_ADD.u4.r [190:0] 1'0 }, Y=\POINT_ADD.u4.ADD.a
+      New ports: A={ $auto$wreduce.cc:461:run$1187 [191:64] $auto$wreduce.cc:461:run$1187 [0] }, B={ \POINT_ADD.u4.r [190:63] 1'0 }, Y={ \POINT_ADD.u4.ADD.a [191:64] \POINT_ADD.u4.ADD.a [0] }
+      New connections: \POINT_ADD.u4.ADD.a [63:1] = \POINT_ADD.u4.r [62:0]
+    New ctrl vector for $pmux cell $flatten\POINT_DOUBLE.$procmux$413: { $flatten\POINT_DOUBLE.$procmux$337_CMP $flatten\POINT_DOUBLE.$procmux$322_CMP $flatten\POINT_DOUBLE.$procmux$334_CMP $flatten\POINT_DOUBLE.$procmux$331_CMP $flatten\POINT_DOUBLE.$procmux$328_CMP }
+    Consolidated identical input bits for $mux cell $flatten\POINT_DOUBLE.\mul1.$ternary$../rtl/mod_multi.v:37$14:
+      Old ports: A={ $auto$wreduce.cc:461:run$1200 [191:64] \POINT_DOUBLE.mul1.r [62:0] $auto$wreduce.cc:461:run$1187 [0] }, B={ \POINT_DOUBLE.mul1.r [190:0] 1'0 }, Y=\POINT_DOUBLE.mul1.ADD.a
+      New ports: A={ $auto$wreduce.cc:461:run$1200 [191:64] $auto$wreduce.cc:461:run$1187 [0] }, B={ \POINT_DOUBLE.mul1.r [190:63] 1'0 }, Y={ \POINT_DOUBLE.mul1.ADD.a [191:64] \POINT_DOUBLE.mul1.ADD.a [0] }
+      New connections: \POINT_DOUBLE.mul1.ADD.a [63:1] = \POINT_DOUBLE.mul1.r [62:0]
+    Consolidated identical input bits for $mux cell $procmux$59:
+      Old ports: A=187'1110001100100101011100101011111111111001000110110100111100001100011000100000001000111101101011010110010010011001101110101010111001111111001011101111010000100011110011110010100100000010001, B=187'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$auto$wreduce.cc:461:run$1206 [186:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:461:run$1206 [0]
+      New connections: $auto$wreduce.cc:461:run$1206 [186:1] = { $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 3'000 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] 3'000 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 4'0000 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 3'000 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 3'000 $auto$wreduce.cc:461:run$1206 [0] 7'0000000 $auto$wreduce.cc:461:run$1206 [0] 3'000 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] 4'0000 $auto$wreduce.cc:461:run$1206 [0] 3'000 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] 1'0 $auto$wreduce.cc:461:run$1206 [0] 2'00 $auto$wreduce.cc:461:run$1206 [0] 6'000000 $auto$wreduce.cc:461:run$1206 [0] 3'000 }
+    Consolidated identical input bits for $mux cell $procmux$70:
+      Old ports: A=189'110001000110110101000000011101011000000110000100100001111011001111100101111110010000011101011010000111010000110001000000000001111010011111111000010101111110110000010111111110001000000010010, B=189'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$auto$wreduce.cc:461:run$1207 [188:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:461:run$1207 [1]
+      New connections: { $auto$wreduce.cc:461:run$1207 [188:2] $auto$wreduce.cc:461:run$1207 [0] } = { $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 3'000 $auto$wreduce.cc:461:run$1207 [1] 3'000 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] 7'0000000 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 6'000000 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 4'0000 $auto$wreduce.cc:461:run$1207 [1] 2'00 $auto$wreduce.cc:461:run$1207 [1] 4'0000 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 2'00 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 2'00 $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 2'00 $auto$wreduce.cc:461:run$1207 [1] 5'00000 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] 4'0000 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] 4'0000 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 3'000 $auto$wreduce.cc:461:run$1207 [1] 11'00000000000 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] 2'00 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 4'0000 $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 5'00000 $auto$wreduce.cc:461:run$1207 [1] 1'0 $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] $auto$wreduce.cc:461:run$1207 [1] 3'000 $auto$wreduce.cc:461:run$1207 [1] 7'0000000 $auto$wreduce.cc:461:run$1207 [1] 3'000 }
+  Optimizing cells in module \top_module.
+    Consolidated identical input bits for $mux cell $flatten\FSM.$procmux$221:
+      Old ports: A=$flatten\FSM.$4\next_state[3:0], B=4'1000, Y=$flatten\FSM.$3\next_state[3:0]
+      New ports: A={ $flatten\FSM.$4\next_state[3:0] [3] $flatten\FSM.$4\next_state[3:0] [0] }, B=2'10, Y={ $flatten\FSM.$3\next_state[3:0] [3] $flatten\FSM.$3\next_state[3:0] [0] }
+      New connections: $flatten\FSM.$3\next_state[3:0] [2:1] = { 1'0 $flatten\FSM.$3\next_state[3:0] [0] }
+  Optimizing cells in module \top_module.
+Performed a total of 9 changes.
+
+14.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+14.19.6. Executing OPT_SHARE pass.
+
+14.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+14.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+<suppressed ~2 debug messages>
+
+14.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top_module..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~51 debug messages>
+
+14.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top_module.
+Performed a total of 0 changes.
+
+14.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+Removed a total of 0 cells.
+
+14.19.14. Executing OPT_SHARE pass.
+
+14.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+
+14.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+
+14.19.18. Finished OPT passes. (There is nothing left to do.)
+
+14.20. Executing TECHMAP pass (map to technology primitives).
+
+14.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+14.20.2. Continuing TECHMAP pass.
+Using template $paramod$7e7bdf4b0adff8e15b2cb24084cd1b911e7a73b3\_90_alu for cells of type $alu.
+Using template $paramod$constmap:82912be4ea3b630ad11bc33cddfb9f3ca496cfbb$paramod$6c8dd6ad7264d0420d38765cefd88f39e75c4f71\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$b6ec48645094baeb70d6b93add0cdbbe7498ad3c\_90_pmux for cells of type $pmux.
+Using template $paramod$e9bc78704fcb6593dba6daf8d9f15db326ac8c0a\_90_alu for cells of type $alu.
+Using template $paramod$8ce6bb76dec96e2ccda62f736a3a3e612c08ffa6\_90_alu for cells of type $alu.
+Using template $paramod$b994173a9bc1379b1795579564127cff2775358c\_90_alu for cells of type $alu.
+Using template $paramod$ffbfb69bcc2eeb1cc4e88d36d645bbee641c45ca\_90_alu for cells of type $alu.
+Using template $paramod$54edbd2c8833ee533128653cbfccc8fd466d6f6e\_90_alu for cells of type $alu.
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$711f1dc169480115c3a414f02e13af69251bd26e\_90_alu for cells of type $alu.
+Using template $paramod$d31bf4d7d72e59528d18fbd4f322e9d608532043\_90_pmux for cells of type $pmux.
+Using template $paramod$6d2abe0e74be6da7f218cd7e94e1b5126aeeae1f\_90_pmux for cells of type $pmux.
+Using template $paramod$8c9c842abb68e68546a5b075140e03bc80554d9b\_90_alu for cells of type $alu.
+Using template $paramod$56f7ce6d87f8add68ca646dc02d7695a3189f8e5\_90_pmux for cells of type $pmux.
+Using template $paramod$66ac8a7c3afe9f6e6fbd8c2a26b2efec4cc71ba9\_90_pmux for cells of type $pmux.
+Using template $paramod$d629d85c8826a74239b9178d1930215a43b0ceb0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000010000000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000011000001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000011000000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000010000001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000010111111 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~55503 debug messages>
+
+14.21. Executing OPT pass (performing simple optimizations).
+
+14.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+<suppressed ~45831 debug messages>
+
+14.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+<suppressed ~14898 debug messages>
+Removed a total of 4966 cells.
+
+14.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+Removed 5837 unused cells and 20461 unused wires.
+<suppressed ~5838 debug messages>
+
+14.21.5. Finished fast OPT passes.
+
+14.22. Executing ABC pass (technology mapping using ABC).
+
+14.22.1. Extracting gate netlist of module `\top_module' to `<abc-temp-dir>/input.blif'..
+Extracted 79261 gates and 85842 wires to a netlist network with 6578 inputs and 5264 outputs.
+
+14.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+14.22.1.2. Re-integrating ABC results.
+ABC RESULTS:             ORNOT cells:     3311
+ABC RESULTS:               NOR cells:     5142
+ABC RESULTS:              XNOR cells:     1868
+ABC RESULTS:               NOT cells:     4411
+ABC RESULTS:              NAND cells:     2110
+ABC RESULTS:               XOR cells:     9592
+ABC RESULTS:               AND cells:     2938
+ABC RESULTS:               MUX cells:     9240
+ABC RESULTS:            ANDNOT cells:    23020
+ABC RESULTS:                OR cells:     9853
+ABC RESULTS:        internal signals:    74000
+ABC RESULTS:           input signals:     6578
+ABC RESULTS:          output signals:     5264
+Removing temp directory.
+
+14.23. Executing OPT pass (performing simple optimizations).
+
+14.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top_module.
+<suppressed ~4507 debug messages>
+
+14.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top_module'.
+<suppressed ~5547 debug messages>
+Removed a total of 1849 cells.
+
+14.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top_module..
+Removed 17 unused cells and 41636 unused wires.
+<suppressed ~84 debug messages>
+
+14.23.5. Finished fast OPT passes.
+
+14.24. Executing HIERARCHY pass (managing design hierarchy).
+
+14.24.1. Analyzing design hierarchy..
+Top module:  \top_module
+
+14.24.2. Analyzing design hierarchy..
+Top module:  \top_module
+Removed 0 unused modules.
+
+14.25. Printing statistics.
+
+=== top_module ===
+
+   Number of wires:              67337
+   Number of wire bits:          99666
+   Number of public wires:         217
+   Number of public wire bits:   31394
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              76964
+     $_ANDNOT_                   22738
+     $_AND_                       2755
+     $_DFFE_PP0P_                 7326
+     $_DFFE_PP1P_                    7
+     $_DFF_PP0_                     12
+     $_MUX_                       9239
+     $_NAND_                      1525
+     $_NOR_                       5134
+     $_NOT_                       4394
+     $_ORNOT_                     3310
+     $_OR_                        9064
+     $_XNOR_                      1868
+     $_XOR_                       9592
+
+14.26. Executing CHECK pass (checking for obvious problems).
+Checking module top_module...
+Found and reported 0 problems.
+
+15. Printing statistics.
+
+=== top_module ===
+
+   Number of wires:              67337
+   Number of wire bits:          99666
+   Number of public wires:         217
+   Number of public wire bits:   31394
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              76964
+     $_ANDNOT_                   22738
+     $_AND_                       2755
+     $_DFFE_PP0P_                 7326
+     $_DFFE_PP1P_                    7
+     $_DFF_PP0_                     12
+     $_MUX_                       9239
+     $_NAND_                      1525
+     $_NOR_                       5134
+     $_NOT_                       4394
+     $_ORNOT_                     3310
+     $_OR_                        9064
+     $_XNOR_                      1868
+     $_XOR_                       9592
+
+End of script. Logfile hash: 4c2d6d8b0b, CPU: user 35.58s system 0.31s, MEM: 608.66 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 26% 36x opt_expr (10 sec), 20% 26x opt_clean (7 sec), ...
